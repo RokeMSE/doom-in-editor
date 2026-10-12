@@ -1,0 +1,129 @@
+{
+  "name": "doom-in-editor",
+  "displayName": "DOOM in Editor",
+  "description": "Play DOOM as braille text inside whatever file you have open.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": ["*"],
+  "contributes": {
+    "commands": [
+      { "command": "doomInEditor.play", "title": "DOOM: Play in This File" },
+      { "command": "doomInEditor.stop", "title": "DOOM: Stop and Restore File" },
+      { "command": "doomInEditor.turnLeft", "title": "DOOM: Turn Left", "icon": "$(arrow-left)", "enablement": "doomInEditor.active" },
+      { "command": "doomInEditor.forward", "title": "DOOM: Move Forward", "icon": "$(arrow-up)", "enablement": "doomInEditor.active" },
+      { "command": "doomInEditor.back", "title": "DOOM: Move Back", "icon": "$(arrow-down)", "enablement": "doomInEditor.active" },
+      { "command": "doomInEditor.turnRight", "title": "DOOM: Turn Right", "icon": "$(arrow-right)", "enablement": "doomInEditor.active" },
+      { "command": "doomInEditor.fire", "title": "DOOM: Fire", "icon": "$(flame)", "enablement": "doomInEditor.active" },
+      { "command": "doomInEditor.use", "title": "DOOM: Use / Open", "icon": "$(key)", "enablement": "doomInEditor.active" },
+      { "command": "doomInEditor.menu", "title": "DOOM: Game Menu", "icon": "$(menu)", "enablement": "doomInEditor.active" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "doomInEditor.turnLeft", "when": "doomInEditor.active", "group": "navigation@1" },
+        { "command": "doomInEditor.forward", "when": "doomInEditor.active", "group": "navigation@2" },
+        { "command": "doomInEditor.back", "when": "doomInEditor.active", "group": "navigation@3" },
+        { "command": "doomInEditor.turnRight", "when": "doomInEditor.active", "group": "navigation@4" },
+        { "command": "doomInEditor.fire", "when": "doomInEditor.active", "group": "navigation@5" },
+        { "command": "doomInEditor.use", "when": "doomInEditor.active", "group": "navigation@6" },
+        { "command": "doomInEditor.menu", "when": "doomInEditor.active", "group": "navigation@7" }
+      ]
+    },
+    "keybindings": [
+      { "key": "escape", "command": "doomInEditor.stop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "up", "command": "doomInEditor.key", "args": "up", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "down", "command": "doomInEditor.key", "args": "down", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "left", "command": "doomInEditor.key", "args": "left", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "right", "command": "doomInEditor.key", "args": "right", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "backspace", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "delete", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "tab", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "shift+tab", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+v", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+x", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+z", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+y", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+shift+z", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+enter", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+shift+enter", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+shift+k", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+/", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "alt+up", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "alt+down", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "shift+alt+up", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "shift+alt+down", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "shift+alt+f", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+backspace", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+delete", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "shift+delete", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "shift+insert", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+]", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "ctrl+[", "command": "doomInEditor.noop", "when": "doomInEditor.active && editorTextFocus" },
+      { "key": "cmd+v", "command": "doomInEditor.noop", "when": "isMac && doomInEditor.active && editorTextFocus" },
+      { "key": "cmd+x", "command": "doomInEditor.noop", "when": "isMac && doomInEditor.active && editorTextFocus" },
+      { "key": "cmd+z", "command": "doomInEditor.noop", "when": "isMac && doomInEditor.active && editorTextFocus" },
+      { "key": "cmd+shift+z", "command": "doomInEditor.noop", "when": "isMac && doomInEditor.active && editorTextFocus" },
+      { "key": "cmd+backspace", "command": "doomInEditor.noop", "when": "isMac && doomInEditor.active && editorTextFocus" }
+    ],
+    "configuration": {
+      "title": "DOOM in Editor",
+      "properties": {
+        "doomInEditor.style": {
+          "type": "string",
+          "enum": ["braille", "blocks"],
+          "enumDescriptions": [
+            "Tinted braille dots. Fine detail and the fastest to draw.",
+            "Solid block characters with two colours per cell. Experimental: slow, and depends on the editor font having these characters."
+          ],
+          "default": "braille",
+          "description": "How the game view is drawn."
+        },
+        "doomInEditor.rows": {
+          "type": "integer",
+          "default": 40,
+          "minimum": 4,
+          "description": "How many lines of the file the game view covers."
+        },
+        "doomInEditor.columns": {
+          "type": "integer",
+          "default": 127,
+          "minimum": 16,
+          "description": "Maximum width of the game view in characters."
+        },
+        "doomInEditor.wadPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to your own DOOM game data file (for example doom1.wad). Leave empty to use the bundled Freedoom."
+        },
+        "doomInEditor.tapMs": {
+          "type": "integer",
+          "default": 250,
+          "minimum": 30,
+          "description": "How long a single key press or button click holds the key, in milliseconds."
+        },
+        "doomInEditor.repeatMs": {
+          "type": "integer",
+          "default": 120,
+          "minimum": 30,
+          "description": "While a key is held down, how long after the last auto-repeat the key is released, in milliseconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:engine": "node engine/build.mjs",
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.js --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}
